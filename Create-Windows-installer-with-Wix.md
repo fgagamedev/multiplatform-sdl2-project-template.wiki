@@ -1,0 +1,3 @@
+To create a new Windows installer using Wix Toolset is relatively easy. The toolset has several tools to aid in that process, but we will use `candle` and `light` here. To see all available tools and more explanation on how to use them check [Wix documentation](http://wixtoolset.org/documentation/manual/v3/).
+
+To use `candle` a Windows Installer XML Source file (`wxs`) is required. This file contains all the information about the package contents, like what files it contains and where they should be stored upon installation.
