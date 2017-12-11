@@ -32,3 +32,16 @@ Almost every tag in the file needs a GUID, that is a unique number in the format
     <File Id="_RESOURCES_IMAGES_LOGO.PNG" Name="logo.png" DiskId='1' Source="resources/images/logo.png"/>
 </Component>
 ```
+
+5. A Feature tag tells the installer what _exactly_ will be installed and uninstalled. It specifically useful for when there are documentation, tutorials and different parts of the program the user wishes or not to install. Inside this tag, we use a ComponentRef to refer to the components being installed.
+```XML
+<Feature Id="Complete" Title='templateTest%% 1.0.1%%' Description='Game short description' Display='expand' Level='1' ConfigurableDirectory='INSTALLDIR'>
+    <Feature Id="MainExecutable" Title='templateTest%% 1.0.1%%' Description='Game short description' Display='expand' Level='1' ConfigurableDirectory='INSTALLDIR'>
+        <ComponentRef Id="MainExecutable" />
+        <ComponentRef Id="SDL" />
+        <ComponentRef Id="icon.ico" />
+        <ComponentRef Id="logo.png" />
+        <ComponentRef Id="ProgramMenuDir" />
+    </Feature>
+</Feature>
+```
