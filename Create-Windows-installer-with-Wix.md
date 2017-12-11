@@ -13,9 +13,22 @@ Almost every tag in the file needs a GUID, that is a unique number in the format
 2. A Directory tag simply has an unique ID and a Name. If that folder doesn't exist in the system, it will be created upon installation. If the Directory has to referenced anywhere in the document, its ID must be used, hence the need for it to be unique. Windows pattern on new packages is to install them under `Program Files` (or `Program Files (x64)` if the package is 64 bit). The contents of the package should go under a folder with its name inside a folder with the maintainer's name. (Eg: The game _Wenova_ should be found in `C:/Program Files/UnB Games/Wenova/`). The `TARGETDIR` directory should always be used and the other folders should be described inside this one (check [here](https://www.firegiant.com/wix/tutorial/getting-started/the-files-inside/) for more details).
 ```XML
 <Directory Id='TARGETDIR' Name='SourceDir'>
-	<Directory Id='ProgramFilesFolder' Name='PFiles'>
-		<Directory Id='UnBGames' Name='UnB Games'>
-			<Directory Id='INSTALLDIR' Name="templateTest 1.0.1">
+    <Directory Id='ProgramFilesFolder' Name='PFiles'>
+        <Directory Id='UnBGames' Name='UnB Games'>
+            <Directory Id='INSTALLDIR' Name="templateTest 1.0.1">
 ```
 
-3. 
+3. The Component tag is the smallest piece of information an installer knows, and have an Id and a GUID. It also has to have a KeyPath (or the file it holds if it's only one). It is comprised of one or many files, but it's not recommended to add _all_ files to one single component. A component should hold the files that are required together (see [Components](https://www.firegiant.com/wix/tutorial/getting-started/the-files-inside/) on the Wix tutorial).
+```XML
+<Component Id='MainExecutable' Guid="5BCBBD55-C5FD-479F-B38E-66232500DAB0">
+    <File Id="templateTest" Name="templateTest.exe" DiskId='1' Vital='yes' Source="templateTest.exe" KeyPath='yes'></File>
+    <Shortcut Id="ProgramMenuDirtemplateTest" Directory="ProgramMenuDir" Name="templateTest 1.0.1" WorkingDirectory='INSTALLDIR' Icon="icon.ico" IconIndex="0" Advertise="yes"/>
+    <Shortcut Id="DESKTOPFOLDERDIRtemplateTest" Directory="DESKTOPFOLDERDIR" Name="templateTest 1.0.1" WorkingDirectory='INSTALLDIR' Icon="icon.ico" IconIndex="0" Advertise="yes"/>
+</Component>
+```
+4. The File tag represents a file that will be installed on the system. It should always come _inside_ a component tag and it has an ID, to uniquely identify that file; a name, the actual file name; and a source, that contains the location of the file **relative to the root folder of the project**.
+```XML
+<Component Id="logo.png" Guid="964DD0E4-E1AD-46D1-AD94-F9916EDBE75E" KeyPath='yes'>
+    <File Id="_RESOURCES_IMAGES_LOGO.PNG" Name="logo.png" DiskId='1' Source="resources/images/logo.png"/>
+</Component>
+```
