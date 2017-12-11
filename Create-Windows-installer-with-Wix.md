@@ -45,3 +45,10 @@ Almost every tag in the file needs a GUID, that is a unique number in the format
     </Feature>
 </Feature>
 ```
+
+After the `wxs` file is ready, it's pretty simple to create the msi file. One just have to run:
+```bash
+candle.exe my_package.wxs
+light.exe -ext WixUIExtension my_package.wixobj
+```
+WixUIExtension is used to tell light to assemble the files using an UI installer.
