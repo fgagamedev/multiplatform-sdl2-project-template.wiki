@@ -71,3 +71,5 @@ rm /usr/bin/%%PACKAGE_NAME%%
 After the spec file is created, the contents of the package should be compressed and stored in the `SOURCES` directory (inside the structure created by the first command).
 
 `rpmbuild` should be called from the `SPECS` folder. It will create the binaries and store them in the `RPMS`  folder.
+
+[Fedora](https://fedoraproject.org/wiki/How_to_create_an_RPM_package/pt) and [IBM](https://www.ibm.com/developerworks/library/l-rpm1/) provide more complete and in-depth files on how to create packages and their documentation should be checked.
