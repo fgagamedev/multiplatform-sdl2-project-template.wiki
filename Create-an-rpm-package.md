@@ -67,3 +67,7 @@ rm /usr/bin/%%PACKAGE_NAME%%
 - Fixing several rpmlintian errors and warnings
 ```
 6. The last sections set permissions on the files and give the modifications added to the package.
+
+After the spec file is created, the contents of the package should be compressed and stored in the `SOURCES` directory (inside the structure created by the first command).
+
+`rpmbuild` should be called from the `SPECS` folder. It will create the binaries and store them in the `RPMS`  folder.
